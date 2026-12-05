@@ -68,6 +68,54 @@
 - 部分国产 ROM 对后台服务和模拟位置有额外限制，若通知消失/模拟中断，请在系统设置里给本 App
   锁定后台、允许自启动。
 
+## 虚拟空间（容器隔离定位）
+
+在系统级模拟定位之外，App 内置基于 **BlackBox 虚拟容器引擎**的「虚拟空间」：
+把目标 App 安装进容器运行，**只有容器内的 App 读到假位置，手机上其他 App 完全不受影响**。
+
+### 与系统级模拟定位的区别（请勿混淆）
+
+| | 系统级模拟定位（主页大按钮） | 虚拟空间（容器隔离） |
+| --- | --- | --- |
+| 生效范围 | **所有**依赖系统定位的 App | **仅容器内**被配置的 App |
+| 原理 | 系统 Mock Location API（test provider 注入） | BlackBox 容器内 hook 定位框架（按 App 注入假 GPS） |
+| 前置条件 | 开发者选项选为「模拟位置信息应用」 | 无需开发者选项 |
+| 容器外 App | 受影响 | **完全不受影响** |
+
+### 使用步骤
+
+1. 主页进入「**虚拟空间**」；
+2. 在「可添加到容器的应用」中点「**添加**」把目标 App 装入容器（系统应用不支持）；
+3. 点容器内 App 的「**定位**」按钮，选择快捷位置（首项浪潮大厦）或手动输入经纬度，
+   点「**保存虚拟位置**」——该配置**仅对该 App 生效**；
+4. 点「**启动**」运行容器内 App，其读到的定位即配置的虚拟位置；
+5. 「**恢复真实定位**」可随时取消该 App 的虚拟位置；「**移除**」把 App 移出容器
+   （容器内数据被清除，手机上原应用不受影响）。
+
+### 工作原理（按 App 位置配置的源码级实现）
+
+- 容器按 App 的 fake location 由引擎 `BLocationManager` 提供：
+  `setPattern(userId=0, pkg, OWN_MODE)` 开启该 App 的独立虚拟定位，
+  `setLocation(userId=0, pkg, BLocation(lat, lon))` 写入坐标；
+  引擎服务（`BLocationManagerService`）在容器内拦截 `LocationManager` 系列调用，
+  只对 pattern 为 OWN_MODE 且已配置坐标的 App 返回假位置，容器内其他 App 读真实定位；
+- 容器外 App 走系统真实定位服务，与容器完全隔离。
+
+### 兼容性风险（如实说明）
+
+- BlackBox 支持 Android 5.0~12.0（API 21~31），在 **Android 12+ 上部分功能可能异常**；
+- **加固/加壳 App（360 加固、梆梆、腾讯乐固等）与部分防作弊/反调试 App 在容器内可能运行异常或崩溃**；
+- 容器内 App 看到的自身包名不变，但沙箱环境（如 `/data` 目录、进程名前缀）与真实安装不同，
+  个别 App 会因此检测到异常；
+- 引擎初始化失败时主页与虚拟空间页会给出明确提示，容器功能不可用不影响系统级模拟定位。
+
+### 第三方组件与许可
+
+- 虚拟引擎源码移植自 [blackboxing/BlackBox](https://github.com/blackboxing/BlackBox)
+  （commit a0a3307，Apache-2.0），源码**原样保留**于 `Bcore/` 与 `android-mirror/` 模块，
+  完整许可文本见 `LICENSE-BlackBox.txt`，各源文件保留原作者署名注释；
+- BlackBox 仅供学习交流使用。
+
 ## 合规提醒
 
 本工具仅供开发调试（地图、LBS 功能测试）、隐私保护等**合法合规**用途。
@@ -75,9 +123,13 @@
 
 ## 构建
 
-- 技术栈：Kotlin 1.9.24 + AGP 8.5.2 + Gradle 8.7，经典 View + Material 3（无 Compose），
-  minSdk 26（Android 8.0+），target/compileSdk 34，JDK 17。
+- 技术栈：Kotlin 1.7.10 + AGP 7.4.2 + Gradle 7.6.4，经典 View + Material 3（无 Compose），
+  minSdk 26（Android 8.0+），targetSdk 28（BlackBox 引擎官方建议宿主 ≤ 28，换取最大兼容性），
+  compileSdk 33，JDK 17。
+- 虚拟引擎模块（`Bcore/`、`android-mirror/`）含 C++/CMake 原生代码（NDK 23.1.7779620），
+  首次构建时 AGP 会自动下载对应 NDK 与 CMake 3.18.1，构建耗时明显长于纯 Kotlin 工程。
 - 本地构建：`gradle assembleDebug`，产物在 `app/build/outputs/apk/debug/app-debug.apk`（debug 签名，可直接安装）。
 - CI：推送到 `main` 分支或在 Actions 页手动触发，GitHub Actions 自动构建并上传
   artifact `FakeGPS-debug-apk`（保留 30 天），直接下载安装即可。
-- 单元测试：`gradle testDebugUnitTest`（纯 JVM，覆盖坐标校验、快捷位置数据完整性、目标序列化往返）。
+- 单元测试：`gradle testDebugUnitTest`（纯 JVM，覆盖坐标校验、快捷位置数据完整性、
+  目标序列化往返、容器应用列表过滤、容器位置配置序列化）。

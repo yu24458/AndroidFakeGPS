@@ -59,4 +59,42 @@
     <string name="notif_title_running">虚拟定位模拟中</string>
     <string name="notif_content_format">目标：%1$s · %2$.6f, %3$.6f · 点击停止</string>
     <string name="notif_action_stop">停止</string>
+
+    <!-- 虚拟空间（BlackBox 容器，按 App 隔离定位） -->
+    <string name="vs_section_title">虚拟空间（容器隔离定位）</string>
+    <string name="vs_section_desc">容器内的 App 读到的是它各自配置的虚拟位置，手机上其他 App 完全不受影响；与上方「系统级模拟定位」互相独立、互不干扰。注意：加固/防作弊类 App 在容器内可能运行异常。</string>
+    <string name="vs_btn_enter">进入虚拟空间</string>
+    <string name="vs_engine_ready">引擎就绪：可以添加、启动容器内应用并为其单独配置虚拟位置。</string>
+    <string name="vs_engine_error">引擎初始化失败：%1$s。容器功能暂不可用，可尝试重启本应用；系统级模拟定位不受影响。</string>
+    <string name="vs_engine_error_toast">虚拟空间引擎不可用，容器功能暂不可用</string>
+    <string name="vs_engine_status_title">虚拟空间引擎状态</string>
+    <string name="vs_container_section">容器内应用</string>
+    <string name="vs_container_empty">容器内还没有应用，从下方「可添加到容器的应用」中添加。</string>
+    <string name="vs_phone_section">可添加到容器的应用</string>
+    <string name="vs_phone_empty">手机上的用户应用都已添加到容器（系统应用不支持添加）。</string>
+    <string name="vs_loading">正在加载…</string>
+    <string name="vs_btn_launch">启动</string>
+    <string name="vs_btn_location">定位</string>
+    <string name="vs_btn_remove">移除</string>
+    <string name="vs_btn_add">添加</string>
+    <string name="vs_app_icon_desc">应用图标</string>
+    <string name="vs_toast_install_success">已添加到容器：%1$s</string>
+    <string name="vs_toast_install_failed">添加失败：%1$s</string>
+    <string name="vs_toast_launch_failed">启动失败：%1$s。请确认该应用已在容器中，且与容器引擎兼容。</string>
+    <string name="vs_toast_remove_success">已从容器移除：%1$s</string>
+    <string name="vs_toast_remove_failed">移除失败：%1$s</string>
+    <string name="vs_dialog_remove_title">移除应用</string>
+    <string name="vs_dialog_remove_message">从容器移除「%1$s」？容器内该应用的数据将被清除，手机上安装的原应用不受影响。</string>
+    <string name="vs_unknown_error">未知错误</string>
+    <string name="vs_enabled_location">虚拟定位生效中：%1$.6f, %2$.6f</string>
+    <string name="vs_location_title">虚拟位置 · %1$s</string>
+    <string name="vs_location_status_title">当前配置</string>
+    <string name="vs_location_current">虚拟定位生效中：%1$.6f, %2$.6f（仅该应用）</string>
+    <string name="vs_location_current_off">未设置：该应用读取真实定位。设置后仅对容器内该应用生效。</string>
+    <string name="vs_location_save">保存虚拟位置</string>
+    <string name="vs_location_clear">恢复真实定位</string>
+    <string name="vs_location_name_default">自定义坐标</string>
+    <string name="vs_toast_location_saved">虚拟位置已保存，仅对该应用生效</string>
+    <string name="vs_toast_location_cleared">已恢复真实定位</string>
+    <string name="vs_toast_engine_error">引擎异常：%1$s</string>
 </resources>

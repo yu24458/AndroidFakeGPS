@@ -12,7 +12,6 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import androidx.core.app.NotificationCompat
-import androidx.core.app.ServiceCompat
 
 /**
  * 虚拟定位前台服务。
@@ -122,19 +121,14 @@ class MockLocationService : Service() {
         return target
     }
 
-    /** 进入前台。API 34+ 必须声明 FOREGROUND_SERVICE_TYPE_LOCATION。 */
+    /** 进入前台。API 29+ 显式声明 FOREGROUND_SERVICE_TYPE_LOCATION（类型已在清单中声明）。 */
     private fun startAsForeground(target: TargetPoint) {
         val notification: Notification = buildNotification(target)
-        ServiceCompat.startForeground(
-            this,
-            NOTIFICATION_ID,
-            notification,
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-            } else {
-                0
-            }
-        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
     }
 
     /** 构建常驻通知：点击回主界面，带「停止」action。 */

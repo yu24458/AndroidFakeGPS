@@ -53,6 +53,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etAddress: TextInputEditText
     private lateinit var btnSearch: MaterialButton
     private lateinit var llPresets: LinearLayout
+    private lateinit var tvVirtualSpaceStatus: TextView
+    private lateinit var btnVirtualSpace: MaterialButton
 
     /** 当前选中的目标名称（快捷位置/地址搜索填充时记录） */
     private var selectedName: String = ""
@@ -71,12 +73,14 @@ class MainActivity : AppCompatActivity() {
         restoreLastTarget()
         btnToggle.setOnClickListener { onToggleClicked() }
         btnSearch.setOnClickListener { onSearchClicked() }
+        btnVirtualSpace.setOnClickListener { onVirtualSpaceClicked() }
     }
 
     override fun onResume() {
         super.onResume()
         // 冷启动/回到前台时如实刷新状态（Service.isRunning 是唯一事实来源）
         refreshStatus()
+        refreshVirtualSpaceStatus()
     }
 
     override fun onDestroy() {
@@ -96,6 +100,8 @@ class MainActivity : AppCompatActivity() {
         etAddress = findViewById(R.id.etAddress)
         btnSearch = findViewById(R.id.btnSearch)
         llPresets = findViewById(R.id.llPresets)
+        tvVirtualSpaceStatus = findViewById(R.id.tvVirtualSpaceStatus)
+        btnVirtualSpace = findViewById(R.id.btnVirtualSpace)
     }
 
     /** 动态渲染快捷位置列表（第一项为浪潮大厦）。 */
@@ -226,6 +232,29 @@ class MainActivity : AppCompatActivity() {
     private fun setBusy(value: Boolean) {
         busy = value
         btnToggle.isEnabled = !value
+    }
+
+    // ---------- 虚拟空间（容器隔离定位）入口 ----------
+
+    /** 进入虚拟空间管理页；引擎不可用时给可读提示（不崩溃）。 */
+    private fun onVirtualSpaceClicked() {
+        if (!FakeGpsApplication.isEngineReady()) {
+            Toast.makeText(this, R.string.vs_engine_error_toast, Toast.LENGTH_LONG).show()
+            return
+        }
+        startActivity(Intent(this, VirtualSpaceManagerActivity::class.java))
+    }
+
+    /** 如实刷新虚拟空间入口说明（引擎就绪/失败原因）。 */
+    private fun refreshVirtualSpaceStatus() {
+        tvVirtualSpaceStatus.text = if (FakeGpsApplication.isEngineReady()) {
+            getString(R.string.vs_engine_ready)
+        } else {
+            getString(
+                R.string.vs_engine_error,
+                FakeGpsApplication.engineErrorMessage() ?: getString(R.string.vs_unknown_error)
+            )
+        }
     }
 
     /**

@@ -15,7 +15,11 @@
     <!-- Android 13（API 33）+ 前台服务通知需要通知权限 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Android 11+ 列出已安装应用（虚拟空间需要读取手机应用列表）；Bcore 清单已含此项，显式声明自文档化 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
     <application
+        android:name=".FakeGpsApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -31,6 +35,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 虚拟空间（BlackBox 容器）管理页 -->
+        <activity
+            android:name=".VirtualSpaceManagerActivity"
+            android:exported="false" />
+
+        <!-- 容器内单个 App 的虚拟位置配置页 -->
+        <activity
+            android:name=".ContainerLocationActivity"
+            android:exported="false" />
 
         <!-- 定位类前台服务，持续注入模拟坐标 -->
         <service
