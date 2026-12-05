@@ -5,6 +5,9 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- 关键：必须在清单中声明此权限，App 才会出现在「开发者选项 → 选择模拟位置信息应用」的候选列表中 -->
+    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" />
+
     <!-- 前台服务：Android 9+ 需要 FOREGROUND_SERVICE；Android 14（API 34）定位类前台服务还需要 FOREGROUND_SERVICE_LOCATION -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
