@@ -27,7 +27,8 @@ class TargetPointSerializationTest {
     @Test
     fun `roundtrip preserves default preset`() {
         val original = PresetLocations.DEFAULT
-        assertEquals(original, TargetPoint.fromPrefsString(original.toPrefsString()))
+        // address 仅用于列表展示、不参与序列化（见 TargetPoint 注释），故比对时置空
+        assertEquals(original.copy(address = ""), TargetPoint.fromPrefsString(original.toPrefsString()))
     }
 
     @Test
