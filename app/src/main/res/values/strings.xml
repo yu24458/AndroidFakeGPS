@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">虚拟定位</string>
+
+    <!-- 状态卡片 -->
+    <string name="status_title_off">未开启</string>
+    <string name="status_detail_off_ready">已具备模拟条件：选择快捷位置或输入坐标后，点击下方按钮开启。</string>
+    <string name="status_detail_off_not_ready">尚未就绪：请先在开发者选项中将本应用选为「模拟位置信息应用」，并授予定位权限。</string>
+    <string name="status_title_running">模拟中</string>
+    <string name="status_detail_service_dead">服务未在运行（可能已被系统停止）。上次目标已保存，重新开启将自动恢复该目标。</string>
+
+    <!-- 主按钮 -->
+    <string name="btn_start">开启虚拟定位</string>
+    <string name="btn_stop">停止虚拟定位</string>
+    <string name="btn_search_address">搜索地址</string>
+
+    <!-- 分区标题 -->
+    <string name="section_presets">快捷位置</string>
+    <string name="section_manual">手动输入</string>
+    <string name="section_geocoder">按地址搜索（可选，失败不影响核心功能）</string>
+
+    <!-- 输入框 -->
+    <string name="hint_latitude">纬度（-90 ~ 90）</string>
+    <string name="hint_longitude">经度（-180 ~ 180）</string>
+    <string name="hint_address">地址关键词，例如：浪潮大厦</string>
+    <string name="error_latitude_blank">请输入纬度</string>
+    <string name="error_latitude_not_number">纬度必须是数字</string>
+    <string name="error_latitude_out_of_range">纬度超出范围（-90 ~ 90）</string>
+    <string name="error_longitude_blank">请输入经度</string>
+    <string name="error_longitude_not_number">经度必须是数字</string>
+    <string name="error_longitude_out_of_range">经度超出范围（-180 ~ 180）</string>
+
+    <!-- 模拟位置应用引导 -->
+    <string name="mock_guide_title">需要将本应用设为模拟位置应用</string>
+    <string name="mock_guide_steps">请按以下步骤操作：\n\n1. 打开「设置 → 关于手机」，连续点击「版本号」7 次，开启开发者选项（若已开启请跳过）；\n\n2. 返回「设置 → 系统 → 开发者选项」；\n\n3. 找到「选择模拟位置信息应用」；\n\n4. 选择「虚拟定位」（即本应用）；\n\n完成后回到本应用再次点击「开启虚拟定位」。</string>
+    <string name="mock_guide_open_dev_settings">前往开发者选项</string>
+    <string name="dialog_cancel">取消</string>
+
+    <!-- 权限 -->
+    <string name="permission_location_needed">开启模拟需要「精确位置」权限，请授权后重试。</string>
+    <string name="permission_location_denied_title">缺少定位权限</string>
+    <string name="permission_location_denied_message">定位权限已被永久拒绝，请到应用设置中手动开启「位置信息」权限。</string>
+    <string name="permission_location_denied_open_settings">去应用设置</string>
+    <string name="permission_notification_hint">未授予通知权限：模拟仍会生效，但看不到常驻通知。可到系统设置中开启。</string>
+
+    <!-- 其他提示 -->
+    <string name="toast_mock_started">虚拟定位已开启</string>
+    <string name="toast_mock_stopped">虚拟定位已停止</string>
+    <string name="toast_preset_applied">已填入：%1$s，点击开启按钮生效</string>
+    <string name="toast_address_empty">请输入地址关键词</string>
+    <string name="toast_geocoder_unsupported">当前设备不支持地址搜索，请直接手动输入经纬度</string>
+    <string name="toast_geocoder_not_found">未找到该地址，请换个关键词或手动输入经纬度</string>
+    <string name="toast_geocoder_failed">地址搜索失败：%1$s</string>
+    <string name="toast_searching">正在搜索地址…</string>
+
+    <!-- 通知 -->
+    <string name="notif_channel_name">模拟定位运行状态</string>
+    <string name="notif_channel_desc">虚拟定位前台服务的常驻通知</string>
+    <string name="notif_title_running">虚拟定位模拟中</string>
+    <string name="notif_content_format">目标：%1$s · %2$.6f, %3$.6f · 点击停止</string>
+    <string name="notif_action_stop">停止</string>
+</resources>
