@@ -25,6 +25,17 @@ jobs:
         with:
           gradle-version: '7.6.4'
 
+      # Bcore/pine-core 锁定 NDK 23.1.7779620 + CMake 3.18.1（rootProject.ext），
+      # ubuntu runner 的 SDK 默认不含这两个精确版本，需显式安装（许可证已预签）。
+      - name: Install NDK 23.1.7779620 and CMake 3.18.1
+        run: |
+          set -euo pipefail
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKM" ] || SDKM="$(command -v sdkmanager)"
+          "$SDKM" --install "ndk;23.1.7779620" "cmake;3.18.1" --sdk_root="$ANDROID_HOME" > /dev/null
+          echo "--- 已安装 ---"
+          ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake"
+
       # 注意：引擎模块 android-mirror 自带的示例测试未声明 junit 依赖，不能跑全模块测试；
       # 单元测试与打包均限定 :app 模块（:app 依赖 :Bcore，assembleDebug 会连带构建引擎模块）
       - name: Run unit tests

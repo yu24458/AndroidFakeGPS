@@ -11,9 +11,11 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    // PREFER_SETTINGS：Bcore/android-mirror 的 build.gradle 内自带 repositories 块，
-    // 这里声明统一仓库并优先使用本块，避免 FAIL_ON_PROJECT_REPOS 直接报错。
-    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    // PREFER_PROJECT：Bcore/android-mirror 的 build.gradle 内自带 repositories 块
+    //（含 mavenLocal/jcenter 等）。PREFER_SETTINGS 会在 configure 阶段直接报错
+    // "repository 'MavenRepo' was added by build file"；改为项目仓库优先、
+    // settings 仓库兜底（无自带仓库的模块走本块：google/mavenCentral/jitpack）。
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
         google()
         mavenCentral()
